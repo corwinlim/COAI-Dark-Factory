@@ -1,5 +1,6 @@
 Harness: Codex
 Model: gpt-6.2-sol
+Effort: high
 
 # Seat: builder — implementation and runnable handoff
 

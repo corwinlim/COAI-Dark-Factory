@@ -1,5 +1,6 @@
 Harness: Codex
 Model: gpt-6.2-astra
+Effort: high
 
 # Seat: verifier — independent specification quality gate
 

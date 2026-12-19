@@ -1,5 +1,6 @@
 Harness: Codex
 Model: gpt-6.3-astra
+Effort: high
 
 # Seat: architect — specification and integration
 
