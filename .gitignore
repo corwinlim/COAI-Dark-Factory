@@ -1,0 +1,16 @@
+# Never commit credentials, private local outputs, or environment state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.DS_Store
+band-work/checks/
+*.log
