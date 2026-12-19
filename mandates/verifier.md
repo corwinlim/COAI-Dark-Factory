@@ -1,5 +1,5 @@
-Harness: REPLACE_WITH_ACTUAL_HARNESS
-Model: REPLACE_WITH_ACTUAL_MODEL_ID
+Harness: Codex
+Model: gpt-6.2-astra
 
 # Seat: verifier — independent specification quality gate
 

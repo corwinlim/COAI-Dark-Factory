@@ -1,5 +1,5 @@
-Harness: REPLACE_WITH_ACTUAL_HARNESS
-Model: REPLACE_WITH_ACTUAL_MODEL_ID
+Harness: Codex
+Model: gpt-6.3-astra
 
 # Seat: architect — specification and integration
 

@@ -1,5 +1,5 @@
-Harness: REPLACE_WITH_ACTUAL_HARNESS
-Model: REPLACE_WITH_ACTUAL_MODEL_ID
+Harness: Codex
+Model: gpt-6.2-sol
 
 # Seat: builder — implementation and runnable handoff
 
