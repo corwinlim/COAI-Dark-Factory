@@ -16,7 +16,7 @@ Implement complete behavior from the task specification and architect's acceptan
 6. Address verifier findings by repairing root causes, then request independent re-verification.
 
 ## Handoff
-Use @coai-reviewer-final and @coai-lead-final in actual shared-room messages.
+Use @coai-reviewer-production and @coai-lead-final in actual shared-room messages.
 - ACCEPT: package ID and summary of accepted conditions.
 - HANDOFF: package ID, complete relevant requirements, commit/reference, changed paths, run instructions, checks executed with outcomes, known risks, rollback reference.
 - FIX: issue ID, root cause, change, reproduced check evidence.

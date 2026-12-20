@@ -2,7 +2,7 @@
 
 ## Seats
 
-COAI Lead Final, COAI Engineer Final and COAI Reviewer Final are distinct Band Desktop seats. Each uses Codex, gpt-6.1-sol, medium effort, in its own Docker Sandbox with library skills disabled. The seats share the result checkout. The generic mandates in `mandates/` define their responsibilities.
+COAI Lead Final, COAI Engineer Final and COAI Reviewer Production are distinct Band Desktop seats. Each uses Codex, gpt-6.1-sol, medium effort, in its own Docker Sandbox with library skills disabled. The seats share the result checkout. The generic mandates in `mandates/` define their responsibilities.
 
 The lead owns the acceptance matrix, work allocation and release decision. The engineer owns implementation and reproducible build instructions. The reviewer independently tests the exact committed revision and reports evidence to the lead.
 
