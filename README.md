@@ -16,4 +16,4 @@ Build and start each completed stage using its RUN.md. From the official kickoff
 
 ## Status
 
-Factory rehearsal passed. The judged Exposure run and submission evidence are in progress. Only completed stages and authentic BAND evidence will be published here.
+The judged Exposure run and submission evidence are in progress. Only completed stages and authentic BAND evidence will be published here.

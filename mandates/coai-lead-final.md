@@ -17,7 +17,7 @@ Translate the runtime specification into a verifiable implementation plan. Do no
 
 ## Handoff
 Use real reciprocal @handle messages in the shared room.
-- PLAN: package ID, complete requirements/context, acceptance conditions, constraints, target workspace, and recipient @coai-engineer-production.
+- PLAN: package ID, complete requirements/context, acceptance conditions, constraints, target workspace, and recipient @coai-engineer-final.
 - DECISION: issue, evidence, selected solution, known trade-off.
 - GATE: checked package IDs, verifier evidence, pass/fail, open risks.
 
