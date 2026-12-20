@@ -1,48 +1,23 @@
-# Factory design and evidence ledger
+# Factory design
 
-**Status: PREPARATION / UNVERIFIED.** No BAND judged-room run, build, costs, or test pass has been observed in this repository. This document describes a proposed reusable factory, not accomplished results.
+## Seats
 
-## Ownership and setup
-Three distinct BAND Desktop seats:
-- **architect**: specification decomposition, acceptance matrix, coordinator decision, final gate.
-- **builder**: implementation, clean build, handoff with execution evidence.
-- **verifier**: independent tests against requirements and adversarial defects.
+The judged room uses COAI Lead Production, COAI Engineer Production and COAI Reviewer Production. All three run Codex with gpt-6.1-sol at medium reasoning effort in separate Docker Sandboxes with skills disabled. Each seat has its own identity and conversation. The shared result checkout is mounted directly so committed artifacts are visible to all seats.
 
-The corresponding `mandates/*.md` files are generic. Their Harness and Model headers are PLACEHOLDERS; replace using the exact installed BAND seat identities. Seat names must match the exported room roster.
+The lead owns the acceptance matrix, work allocation and release decision. The engineer owns implementation and reproducible build instructions. The reviewer independently tests the exact committed revision and reports evidence to the lead. The generic mandates in `mandates/` define these responsibilities.
 
-## Operating contract
-Human provides an authorized runtime task specification to the fresh shared room. The architect packages complete requirements and acceptance criteria in direct messages. Builder implements, tests, and hands off change references plus reproducible outputs. Verifier independently reruns checks and either rejects defects with reproductions or supplies a grounded pass report. Architect checks acceptance coverage and records unresolved limitations.
+## Operating procedure
 
-No seat may ask the human for hints, approvals, debugging advice, or reruns after dispatch of a stage in the judged run. Generic standing instructions are not allowed to encode the task-specific business model.
+Dispatch one stage specification at a time in a fresh room. The lead sends the complete task and requirements to each seat using structured BAND mentions. The engineer commits the stage and sends the full revision. The reviewer checks that revision independently. The lead records the gate decision and preserves accepted stages before the next specification is opened.
 
-## Defect detection and recovery
-1. Compare delivered behavior with the *full specification*, including invariants and absent/invalid data paths, not just released samples.
-2. Log a failure with requirement reference, observed-vs-expected result, command/reproduction and changed revision.
-3. Builder fixes the root cause; verifier reruns the same reproduction and at least one surrounding regression.
-4. After two failures on the same issue, architect rechecks the design assumption. Escalation is seat-to-seat; if unresolved, report BLOCKED instead of faking success.
-5. Preserve accepted revisions so an earlier working deliverable is not overwritten by an unverified extension.
+## Failure handling
 
-This is a **planned** recovery protocol. No actual recovered failure is being claimed. A real room transcript and matching revisions are required before describing a successful recovery to judges.
+A failed check returns its expected and observed behavior, reproduction and revision to the engineer. After two unsuccessful fixes the lead revisits the contract and decomposition. Unresolved issues remain visible in the gate decision.
 
-## Measured time and model expenditure
-| Seat | Actual harness | Actual model | Input tokens | Output tokens | Cost | Duration |
-| --- | --- | --- | --- | --- | --- | --- |
-| architect | Not configured | Not configured | Unmeasured | Unmeasured | Unmeasured | Unmeasured |
-| builder | Not configured | Not configured | Unmeasured | Unmeasured | Unmeasured | Unmeasured |
-| verifier | Not configured | Not configured | Unmeasured | Unmeasured | Unmeasured | Unmeasured |
+## Rehearsal
 
-Populate from real run output only, including any manually measured nonstandard harness usage. Never invent a token count, timing, billing estimate, or acceptance result. Create `usage.json` using the event's actual harness usage command.
+The separate unscored toy rehearsal completed at revision c8a250a972b2ad647b5fe37771b5cbe5eb565cca. The reviewer reported 3,450 requests across six passes, including concurrent increments, restart and offline Docker checks at 2 CPUs and 3 GiB. The lead accepted the revision. Early handoffs lacked structured mention metadata; resending the full briefs with BAND identity mentions woke both seats. Work-board tools were unavailable, so the seats kept local work logs.
 
-## Submitted-run provenance gate
-- Fresh BAND room, fresh result repository, cleared agent memory.
-- Actual seats exchange reciprocal `@handle` messages; there is real review/repair when such events occurred.
-- Each completed stage's implementation is authored by the coding-agent seats, not added manually.
-- Unmodified full-room `room.json` export; no fabricated/redacted replacement.
-- No credentials appear in the full repository history or room export.
-- Each stage includes source, Dockerfile and RUN.md; clean-build and isolated execution checks documented with observed outcomes.
-- Real `README.md`, `FACTORY.md`, model usage, PDF and a <=5-minute YouTube recording showing BAND room and handoff.
+## Judged run measurements
 
-## GO / NO-GO
-**Current decision: NO-GO for submission as a completed project.** The preparation files are useful and intentionally separated from judged code. Stop criteria: missing actual seats/room, missing buildable first stage, incomplete real usage, missing video/PDF, any manual stage code, or any unverified PASS.
-
-**Continue rationale:** establish reusable generic mandates and an auditable factory workflow so a real BAND run can satisfy the entry requirements without misleading provenance claims.
+Pending the actual judged run and `usage.json`. Record model usage, elapsed time, costs and any observed recovery from the authentic room and harness outputs after the run.
