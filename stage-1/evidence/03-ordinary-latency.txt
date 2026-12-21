@@ -1,0 +1,78 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 576B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 3.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 66B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
+#5 resolve docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
+#5 resolve docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 2.0s done
+#5 DONE 2.0s
+
+#4 [internal] load build context
+#4 transferring context: 25.95kB done
+#4 DONE 0.0s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] COPY --chmod=0444 service.py /app/service.py
+#7 DONE 0.0s
+
+#8 [4/4] RUN mkdir /data && useradd --system --uid 10001 exposure && chown exposure /data
+#8 4.359 useradd warning: exposure's uid 10001 is greater than SYS_UID_MAX 999
+#8 DONE 4.4s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.5s done
+#9 exporting manifest sha256:3dcb6e7a174048991678ba3c97dde5a31c6f81f1d27680c835162be5312b9e7e done
+#9 exporting config sha256:0bd4b0383a0ea0f344d7823f295c120444b736cad541e3d2485c8f4d3b3dc3b4 done
+#9 exporting attestation manifest sha256:b58483902ac21858120532abc7b43344da9f3a9e57a3e127c098fb92c028fe91 done
+#9 exporting manifest list sha256:0980c07846178a3e08944f53bee620dac3b6a535a4c708d2665d676161027d8a done
+#9 naming to docker.io/library/exposure-stage1:builder done
+#9 unpacking to docker.io/library/exposure-stage1:builder
+#9 unpacking to docker.io/library/exposure-stage1:builder 1.3s done
+#9 DONE 1.9s
+WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
+70c45e53fd84b5bc33e2d6676b474a862a5fe04cebdb40076987d30fb453ae07
+Container=exposure-builder-bdb7f91140cb volume=exposure-builder-bdb7f91140cb-data; no outbound network; 2 CPU / 3 GiB; PORT=8173
+Docker healthy in 4.856s
+50 concurrent duplicate requests: PASS; wall 0.1107s
+HTTP lifecycle, plan, token rotation and completed refusal prepared: PASS
+HTTP requests=61 ordinary max=0.0345s median=0.0175s reset/import max=0.0464s
+exposure-builder-bdb7f91140cb
+exposure-builder-bdb7f91140cb
+Docker healthy in 5.732s
+SIGKILL restart exact export, refusal replay, retired tokens, transfer and continuation: PASS
+HTTP requests=10 ordinary max=0.0255s median=0.0017s reset/import max=0.0048s
+Bounded load: 20 teams / 300 deployments / 100 packages / 3000 releases / 600 advisories / 30 packages per deployment / 180 days / 180000 exposures: PASS
+HTTP requests=4086 ordinary max=1.0487s median=0.0024s reset/import max=6.9101s
+Traceback (most recent call last):
+  File "/tmp/http_checks.py", line 134, in <module>
+    assert max(ordinary, default=0) <= 1, 'ordinary request exceeded 1s'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ordinary request exceeded 1s
+exposure-builder-bdb7f91140cb
+Retained synthetic-data volume: exposure-builder-bdb7f91140cb-data
+Traceback (most recent call last):
+  File "/c/Users/Asus/COAI-Dark-Factory-Final/stage-1/builder_check.py", line 51, in <module>
+    docker('exec', NAME, 'python', '/tmp/http_checks.py', 'load')
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/c/Users/Asus/COAI-Dark-Factory-Final/stage-1/builder_check.py", line 16, in docker
+    result = subprocess.run(['docker', *args], check=True, text=True,
+                            stdout=subprocess.PIPE if capture else None)
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'exec', 'exposure-builder-bdb7f91140cb', 'python', '/tmp/http_checks.py', 'load']' returned non-zero exit status 1.

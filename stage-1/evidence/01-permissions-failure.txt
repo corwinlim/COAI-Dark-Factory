@@ -1,0 +1,53 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 563B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 1.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 66B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
+#4 resolve docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 24.56kB done
+#5 DONE 0.0s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] COPY service.py /app/service.py
+#7 DONE 0.0s
+
+#8 [4/4] RUN mkdir /data && useradd --system --uid 10001 exposure && chown exposure /data
+#8 0.363 useradd warning: exposure's uid 10001 is greater than SYS_UID_MAX 999
+#8 DONE 0.4s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:fac940ef75c4dd582a8f62c2088ef6397b6fa86ddb94bace53d2d6e8e5622230 done
+#9 exporting config sha256:1d3744ceec6342ddbda38b4cb216607193b9040993761aeb30e8213add98ce7c done
+#9 exporting attestation manifest sha256:5b794740701db347652f5219bff020b98275ed39d81971a97096c18c18bf62f9
+#9 exporting attestation manifest sha256:5b794740701db347652f5219bff020b98275ed39d81971a97096c18c18bf62f9 done
+#9 exporting manifest list sha256:9f264a0055edcf10761f5e076e5a08038e6e7508ce32320d7fee99d63b5af186 done
+#9 naming to docker.io/library/exposure-stage1:builder done
+#9 unpacking to docker.io/library/exposure-stage1:builder 0.0s done
+#9 DONE 0.2s
+WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
+b90f6cf1fd4c586b697a486aff55811a67cd66b99b98fd871f38f043096853b6
+Container=exposure-builder-be7a809bf23d volume=exposure-builder-be7a809bf23d-data; no outbound network; 2 CPU / 3 GiB; PORT=8173
+exposure-builder-be7a809bf23d
+Retained synthetic-data volume: exposure-builder-be7a809bf23d-data
+Traceback (most recent call last):
+  File "/c/Users/Asus/COAI-Dark-Factory-Final/stage-1/builder_check.py", line 38, in <module>
+    healthy()
+    ~~~~~~~^^
+  File "/c/Users/Asus/COAI-Dark-Factory-Final/stage-1/builder_check.py", line 29, in healthy
+    raise AssertionError('not healthy in 60s')
+AssertionError: not healthy in 60s

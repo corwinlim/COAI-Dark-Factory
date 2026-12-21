@@ -1,0 +1,86 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.1s
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 576B 3.3s done
+#1 DONE 4.7s
+
+#2 [internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 37.6s
+
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 32B 0.1s
+#3 transferring context: 66B 2.6s done
+#3 DONE 2.7s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
+#5 resolve docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
+#5 resolve docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 2.5s done
+#5 DONE 2.9s
+
+#4 [internal] load build context
+#4 transferring context:
+#4 transferring context: 25.94kB 0.1s done
+#4 DONE 0.6s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] COPY --chmod=0444 service.py /app/service.py
+#7 DONE 8.2s
+
+#8 [4/4] RUN mkdir /data && useradd --system --uid 10001 exposure && chown exposure /data
+#8 123.7 useradd warning: exposure's uid 10001 is greater than SYS_UID_MAX 999
+#8 DONE 135.3s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 6.3s done
+#9 exporting manifest sha256:6143797ce03fcc10c3266aa3c9712c88eb4b18daf727d37fcadd8d4181a68920
+#9 exporting manifest sha256:6143797ce03fcc10c3266aa3c9712c88eb4b18daf727d37fcadd8d4181a68920 0.1s done
+#9 exporting config sha256:76861fafcd2080e49d23414edb13b6339365b4d3b1c8c5296f2783b8410a7ad0
+#9 exporting config sha256:76861fafcd2080e49d23414edb13b6339365b4d3b1c8c5296f2783b8410a7ad0 0.2s done
+#9 exporting attestation manifest sha256:2b0ec968c29802296e81a240a1ef04155d7ed347678f8d5b9767064ec7cca87f
+#9 exporting attestation manifest sha256:2b0ec968c29802296e81a240a1ef04155d7ed347678f8d5b9767064ec7cca87f done
+#9 exporting manifest list sha256:685561fab9797000c2dfba8fb7924eb14727ad63539c6025b3287acf5dc6c595 done
+#9 naming to docker.io/library/exposure-stage1:builder
+#9 naming to docker.io/library/exposure-stage1:builder 0.5s done
+#9 unpacking to docker.io/library/exposure-stage1:builder
+#9 unpacking to docker.io/library/exposure-stage1:builder 1.3s done
+#9 DONE 11.2s
+WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
+064a8dd4dd2af57b90843572d99041322457788689220d481b7c9b749383480d
+Container=exposure-builder-0f72f0b69f67 volume=exposure-builder-0f72f0b69f67-data; no outbound network; 2 CPU / 3 GiB; PORT=8173
+Docker healthy in 59.050s
+50 concurrent duplicate requests: PASS; wall 30.8201s
+50 concurrent distinct durable mutations: PASS
+HTTP lifecycle, plan, token rotation and completed refusal prepared: PASS
+HTTP requests=111 ordinary max=20.6982s median=13.8977s reset/import max=0.1763s
+Slowest requests: [('/releases', 20.698173800000404), ('/releases', 20.398706899999524), ('/releases', 20.384394600000633), ('/releases', 20.377112099999977), ('/releases', 20.00586569999996)]
+Traceback (most recent call last):
+  File "/tmp/http_checks.py", line 155, in <module>
+    assert max(ordinary, default=0) <= 1, 'ordinary request exceeded 1s'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ordinary request exceeded 1s
+exposure-builder-0f72f0b69f67
+Retained synthetic-data volume: exposure-builder-0f72f0b69f67-data
+Traceback (most recent call last):
+  File "/c/Users/Asus/COAI-Dark-Factory-Final/stage-1/builder_check.py", line 45, in <module>
+    docker('exec', NAME, 'python', '/tmp/http_checks.py', 'before')
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/c/Users/Asus/COAI-Dark-Factory-Final/stage-1/builder_check.py", line 16, in docker
+    result = subprocess.run(['docker', *args], check=True, text=True,
+                            stdout=subprocess.PIPE if capture else None)
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'exec', 'exposure-builder-0f72f0b69f67', 'python', '/tmp/http_checks.py', 'before']' returned non-zero exit status 1.

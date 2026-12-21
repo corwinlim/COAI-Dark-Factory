@@ -1,0 +1,14 @@
+services:
+  exposure:
+    build: .
+    environment:
+      PORT: ${PORT:-8080}
+    ports:
+      - "127.0.0.1:${PORT:-8080}:${PORT:-8080}"
+    volumes:
+      - exposure-data:/data
+    cpus: 2
+    mem_limit: 3g
+    restart: unless-stopped
+volumes:
+  exposure-data:

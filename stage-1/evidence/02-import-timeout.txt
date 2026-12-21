@@ -1,0 +1,103 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 576B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 1.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 66B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
+#4 resolve docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 0.0s done
+#4 DONE 0.0s
+
+#5 [2/4] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 33B done
+#6 DONE 0.0s
+
+#7 [3/4] COPY --chmod=0444 service.py /app/service.py
+#7 DONE 0.0s
+
+#8 [4/4] RUN mkdir /data && useradd --system --uid 10001 exposure && chown exposure /data
+#8 0.389 useradd warning: exposure's uid 10001 is greater than SYS_UID_MAX 999
+#8 DONE 0.4s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:571b036db3c0a3d0b2ce00c374ded0848dc393625fd0ac4e6b8182095dc0ce0e done
+#9 exporting config sha256:eb35543ee453da23e7f2a6e102e26804ad8b760eda2446dacf7187b7f4b1cb8d done
+#9 exporting attestation manifest sha256:5a0cb8c127bbddf6dcbcf083b24c2bb0395e9595017d46104dfccd666ab22739
+#9 exporting attestation manifest sha256:5a0cb8c127bbddf6dcbcf083b24c2bb0395e9595017d46104dfccd666ab22739 done
+#9 exporting manifest list sha256:2b93b6773182fa61f5c4969a3da431da1fdfa62ee740f0dcc8de8ce4b5cdda4b done
+#9 naming to docker.io/library/exposure-stage1:builder done
+#9 unpacking to docker.io/library/exposure-stage1:builder 0.0s done
+#9 DONE 0.2s
+WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
+246ddae7bb58c8b9fe6c8bce2a730fcacd22486fddbbcd8272c6bde765f19e71
+Container=exposure-builder-3eed5102c14a volume=exposure-builder-3eed5102c14a-data; no outbound network; 2 CPU / 3 GiB; PORT=8173
+Docker healthy in 4.852s
+50 concurrent duplicate requests: PASS; wall 0.0873s
+HTTP lifecycle, plan, token rotation and completed refusal prepared: PASS
+HTTP requests=61 ordinary max=0.0383s median=0.0164s reset/import max=0.0276s
+exposure-builder-3eed5102c14a
+exposure-builder-3eed5102c14a
+Docker healthy in 5.613s
+SIGKILL restart exact export, refusal replay, retired tokens, transfer and continuation: PASS
+HTTP requests=10 ordinary max=0.0328s median=0.0027s reset/import max=0.0068s
+Traceback (most recent call last):
+  File "/tmp/http_checks.py", line 129, in <module>
+    globals()[sys.argv[1]]()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/http_checks.py", line 123, in load
+    request('POST', '/_test/import', exported, expected=204)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/http_checks.py", line 28, in request
+    response = urllib.request.urlopen(req, timeout=60)
+  File "/usr/local/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/urllib/request.py", line 487, in open
+    response = self._open(req, data)
+  File "/usr/local/lib/python3.14/urllib/request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/local/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/local/lib/python3.14/urllib/request.py", line 1440, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/urllib/request.py", line 1415, in do_open
+    r = h.getresponse()
+  File "/usr/local/lib/python3.14/http/client.py", line 1489, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/http/client.py", line 349, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.14/http/client.py", line 310, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/socket.py", line 733, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out
+exposure-builder-3eed5102c14a
+Retained synthetic-data volume: exposure-builder-3eed5102c14a-data
+Traceback (most recent call last):
+  File "/c/Users/Asus/COAI-Dark-Factory-Final/stage-1/builder_check.py", line 51, in <module>
+    docker('exec', NAME, 'python', '/tmp/http_checks.py', 'load')
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/c/Users/Asus/COAI-Dark-Factory-Final/stage-1/builder_check.py", line 16, in docker
+    result = subprocess.run(['docker', *args], check=True, text=True,
+                            stdout=subprocess.PIPE if capture else None)
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['docker', 'exec', 'exposure-builder-3eed5102c14a', 'python', '/tmp/http_checks.py', 'load']' returned non-zero exit status 1.

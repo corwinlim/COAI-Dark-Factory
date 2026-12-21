@@ -1,0 +1,10 @@
+Image sha256:90228e82954ec5a9d2b2b7e766437383b65d4ef8ca893029666ffabc49e3e50f
+WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
+exposure-smoke-e061bcef9155
+exposure-smoke-e061bcef9155-net
+Retained volume exposure-smoke-e061bcef9155-data
+Traceback (most recent call last):
+  File "/tmp/exposure-final-smoke.py", line 38, in <module>
+    port = mapping['8173/tcp'][0]['HostPort']
+           ~~~~~~~~~~~~~~~~~~~^^^
+TypeError: 'NoneType' object is not subscriptable

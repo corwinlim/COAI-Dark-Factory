@@ -1,0 +1,48 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 541B 2.0s done
+#1 DONE 2.4s
+
+#2 [internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 6.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 66B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
+#5 resolve docker.io/library/python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 0.1s done
+#5 DONE 0.2s
+
+#4 [internal] load build context
+#4 transferring context: 26.06kB 0.1s done
+#4 DONE 0.1s
+
+#6 [2/4] WORKDIR /app
+#6 CACHED
+
+#7 [3/4] COPY --chmod=0444 service.py /app/service.py
+#7 DONE 0.2s
+
+#8 [4/4] RUN mkdir /data && chown 10001:10001 /data
+#8 DONE 2.7s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.6s done
+#9 exporting manifest sha256:c083662082f766f1785c23bfab82cbb6f60f4408aba633168d46434a3036eece 0.1s done
+#9 exporting config sha256:817d2671d40b12b64b13f0abb1de0e5a04b5762bf019ef298b08565f7e6bb19f
+#9 exporting config sha256:817d2671d40b12b64b13f0abb1de0e5a04b5762bf019ef298b08565f7e6bb19f done
+#9 exporting attestation manifest sha256:78db83345fb153970b460e83842f949bbed84b779d6931e856718a660d7cc8ea done
+#9 exporting manifest list sha256:90228e82954ec5a9d2b2b7e766437383b65d4ef8ca893029666ffabc49e3e50f done
+#9 naming to docker.io/library/exposure-stage1:final done
+#9 unpacking to docker.io/library/exposure-stage1:final 0.0s done
+#9 DONE 1.0s
