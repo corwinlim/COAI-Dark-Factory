@@ -1,0 +1,12 @@
+test_concurrent_duplicates_and_canonical_body (test_service.Contract.test_concurrent_duplicates_and_canonical_body) ... ok
+test_independent_exposure_and_plan_oracle (test_service.Contract.test_independent_exposure_and_plan_oracle) ... ok
+test_lifecycle_risk_and_planning (test_service.Contract.test_lifecycle_risk_and_planning) ... ok
+test_pagination_bands_and_maximal_plan (test_service.Contract.test_pagination_bands_and_maximal_plan) ... ok
+test_plan_cache_overdue_boundaries_and_invalidation (test_service.Contract.test_plan_cache_overdue_boundaries_and_invalidation) ... ok
+test_refusal_retry_rotation_and_restart (test_service.Contract.test_refusal_retry_rotation_and_restart) ... ok
+test_validation_and_precedence (test_service.Contract.test_validation_and_precedence) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.441s
+
+OK

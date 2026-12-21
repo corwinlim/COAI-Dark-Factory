@@ -1,0 +1,15 @@
+Image sha256:b0a2c662d46684805328843d6ea043f26e8daf1d6d5613eca9e99a1ce863befb
+WARNING: Your kernel does not support swap limit capabilities or the cgroup is not mounted. Memory limited without swap.
+GET /health -> 200 in 0.0101s
+Host published-port health since docker run: 22.6176s
+UID 10001
+Bridge port publishing; offline behavior is tested separately with --network none
+CPU/memory 2000000000 3221225472
+POST /_test/reset -> 204 in 0.0033s
+POST /releases -> 201 in 0.0031s
+POST /_test/reset -> 422 in 0.0023s
+POST /_test/import -> 422 in 0.0654s
+GET /summary -> 200 in 0.0020s
+Final-source build, host port, PORT override and basic HTTP smoke: PASS (latency gate remains blocked)
+exposure-smoke-d9cabb5e31f9
+Retained volume exposure-smoke-d9cabb5e31f9-data

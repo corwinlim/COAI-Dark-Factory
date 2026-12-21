@@ -100,6 +100,11 @@ class Contract(unittest.TestCase):
         broken['deployments'][0]['windows'] = [0, 0]
         self.assertEqual(self.call('POST', '/_test/reset', broken)[0], 422)
         self.assertEqual(before, self.call('GET', '/_test/export'))
+        for invalid_reset in (None, [], {}, True, 0, 'bad'):
+            self.assertEqual(self.call('POST', '/_test/reset', invalid_reset)[0], 422)
+            self.assertEqual(before, self.call('GET', '/_test/export'))
+        self.assertEqual(self.call('POST', '/_test/import', {
+            'format': 'exposure-stage-1-events-v1', 'events': [{'reset': None}]})[0], 422)
         for body in ({'day': 0}, {'day': 0, 'windows': []}, {'day': 0, 'criticality': False},
                      {'day': 0, 'criticality': 2, 'unknown': 2}):
             self.assertEqual(self.call('POST', '/deployments/d1/changes', body)[0], 422)

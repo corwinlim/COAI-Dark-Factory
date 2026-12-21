@@ -12,6 +12,7 @@ from urllib.parse import urlsplit, parse_qs, unquote
 
 ID = re.compile(r'[A-Za-z0-9_.:-]{1,64}\Z', re.ASCII)
 PACKAGE = re.compile(r'[a-z0-9][a-z0-9-]{0,63}\Z', re.ASCII)
+UNCONFIGURED = object()
 VERSION = re.compile(r'(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\Z', re.ASCII)
 
 
@@ -112,7 +113,7 @@ def validate_reset(body):
 
 
 class State:
-    def __init__(self, reset=None):
+    def __init__(self, reset=UNCONFIGURED):
         self.day = 0
         self.callers = {}
         self.reserved = set()
@@ -128,7 +129,7 @@ class State:
         self.summary_cache = None
         self.exposure_keys = None
         self.match_cache = {}
-        if reset is not None:
+        if reset is not UNCONFIGURED:
             validate_reset(reset)
             for role in ('feed', 'scanner', 'ops'):
                 self.callers['role:' + role] = reset[role + '_token']

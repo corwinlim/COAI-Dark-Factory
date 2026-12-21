@@ -56,3 +56,11 @@ This smoke PASS does not close the latency gate. Populated restart, 50-way conte
 
 - `SPEC.md`: `f169881383ca27242dee33c7223ba3aebc96e53a18a3008ac5c5904c66624c27`
 - `ACCEPTANCE.md`: `9e36f27900b790f79acf5813ec663b5a06bfc62e2a8ed85b51567712e4cb4209`
+
+
+## Correction after initial stage commit
+
+Initial delivery commit: `17768a2e6cee4a4d11578ffb184b3e4b58664a99`. Pre-handoff review found JSON `null` accepted as a reset and import reset record because `State(reset=None)` conflated a supplied null with the unconfigured constructor default. A new regression reproduced 204 instead of the required 422; evidence is in `09-null-reset-regression.txt`. A distinct constructor sentinel repairs the root cause for reset and import. Null and other malformed root values must reject atomically. The following latest-candidate build and smoke supersede the earlier final-source build evidence for code revision selection; the unresolved performance limitation remains unchanged.
+
+
+Latest corrected source: all seven regressions pass in 0.441s (`10-corrected-regressions.txt`). The corrected image cleanly built as `sha256:b0a2c662d46684805328843d6ea043f26e8daf1d6d5613eca9e99a1ce863befb` (`11-corrected-build.txt`). `python3 stage-1/final_smoke.py` passed on that image: host published-port health in 22.6176s, UID 10001, 2 CPU / 3 GiB, PORT=8173; reset/release returned 204/201; JSON null reset and null reset import history both returned 422; subsequent authenticated summary still returned 200 (`12-corrected-port-smoke.txt`). Ordinary smoke responses took 0.0020s–0.0654s. Retained volume: `exposure-smoke-d9cabb5e31f9-data`. These final-candidate results do not replace the outstanding full-volume/contention/populated-restart gate.

@@ -20,9 +20,13 @@ def request(method, path, body=None, authorization=None, key=None):
     if key:
         headers['Idempotency-Key'] = key
     req = urllib.request.Request(base + path, method=method, headers=headers,
-                                 data=None if body is None else json.dumps(body).encode())
+                                 data=None if method == 'GET' else json.dumps(body).encode())
     start = time.monotonic()
-    with urllib.request.urlopen(req, timeout=30) as response:
+    try:
+        response = urllib.request.urlopen(req, timeout=30)
+    except urllib.error.HTTPError as exc:
+        response = exc
+    with response:
         response.read()
         print('%s %s -> %d in %.4fs' % (method, path, response.status, time.monotonic() - start), flush=True)
         return response.status
@@ -52,6 +56,8 @@ try:
                                           'scanner_token': 'smoke-fixture-scanner', 'ops_token': 'smoke-fixture-ops'}) == 204
     assert request('POST', '/releases', {'package': 'smoke', 'version': '0.0.0', 'day': 0},
                    'smoke-fixture-feed', 'smoke-key') == 201
+    assert request('POST', '/_test/reset', None) == 422
+    assert request('POST', '/_test/import', {'format': 'exposure-stage-1-events-v1', 'events': [{'reset': None}]}) == 422
     assert request('GET', '/summary', authorization='smoke-fixture-ops') == 200
     print('Final-source build, host port, PORT override and basic HTTP smoke: PASS (latency gate remains blocked)', flush=True)
 except Exception:

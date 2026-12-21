@@ -1,0 +1,10 @@
+Revision: 17768a2e6cee4a4d11578ffb184b3e4b58664a99
+Reproduction: add null/root-body cases to test_validation_and_precedence, then:
+(cd stage-1 && python3 -m unittest test_service.Contract.test_validation_and_precedence -v)
+Input: POST /_test/reset with JSON null.
+Expected: 422 validation_failed; state unchanged.
+Observed: 204; state replaced with unconfigured state.
+Observed unittest: AssertionError: 204 != 422, 1 test ran in 0.055s, FAILED (failures=1).
+Root cause: State(reset=None) treated JSON null as the no-reset constructor default.
+Repair: use a distinct UNCONFIGURED sentinel, validating every supplied reset value.
+Regression also checks malformed root bodies and import history containing reset:null.
