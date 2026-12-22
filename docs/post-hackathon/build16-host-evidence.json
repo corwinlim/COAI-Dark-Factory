@@ -1,0 +1,169 @@
+{
+  "evidence_type": "post-submission developer host benchmark (not official grading)",
+  "baseline_revision": "32e20d38b96d0378a2130d61313c2d3075d4d0e0",
+  "unit_tests": {
+    "baseline_original": {
+      "passed": 7,
+      "total": 7
+    },
+    "baseline_new": {
+      "passed": 1,
+      "total": 3
+    },
+    "optimized": {
+      "passed": 10,
+      "total": 10
+    }
+  },
+  "initial_comparison": {
+    "baseline": {
+      "service_sha256": "909bc6d09123dac6c77eb1a8648b0cd0389644df533ba3743203edc88e54ce7a",
+      "python": "3.12.16",
+      "platform": "Linux",
+      "cpu_count": 9,
+      "mode": "host-http-separate-process-no-docker",
+      "dataset": {
+        "teams": 20,
+        "deployments": 300,
+        "packages": 100,
+        "releases": 3000,
+        "advisories": 600,
+        "day": 179,
+        "open_exposures": 180000,
+        "scans_per_batch": 25,
+        "summaries_per_batch": 25
+      },
+      "results": [
+        {
+          "trial": 1,
+          "correct": 50,
+          "requests": 50,
+          "over_1s": 19,
+          "max_s": 1.447298,
+          "median_s": 0.871397,
+          "p95_s": 1.43186
+        },
+        {
+          "trial": 2,
+          "correct": 50,
+          "requests": 50,
+          "over_1s": 0,
+          "max_s": 0.974643,
+          "median_s": 0.703889,
+          "p95_s": 0.972403
+        },
+        {
+          "trial": 3,
+          "correct": 50,
+          "requests": 50,
+          "over_1s": 7,
+          "max_s": 1.171894,
+          "median_s": 0.631853,
+          "p95_s": 1.090777
+        }
+      ]
+    },
+    "optimized": {
+      "service_sha256": "65afa92d5e7e45c41c7f4f95996e79b9b2974202120601948cabf62972467d7a",
+      "python": "3.12.16",
+      "platform": "Linux",
+      "cpu_count": 9,
+      "mode": "host-http-separate-process-no-docker",
+      "dataset": {
+        "teams": 20,
+        "deployments": 300,
+        "packages": 100,
+        "releases": 3000,
+        "advisories": 600,
+        "day": 179,
+        "open_exposures": 180000,
+        "scans_per_batch": 25,
+        "summaries_per_batch": 25
+      },
+      "results": [
+        {
+          "trial": 1,
+          "correct": 50,
+          "requests": 50,
+          "over_1s": 0,
+          "max_s": 0.173319,
+          "median_s": 0.132849,
+          "p95_s": 0.170833
+        },
+        {
+          "trial": 2,
+          "correct": 50,
+          "requests": 50,
+          "over_1s": 0,
+          "max_s": 0.052941,
+          "median_s": 0.038702,
+          "p95_s": 0.051483
+        },
+        {
+          "trial": 3,
+          "correct": 50,
+          "requests": 50,
+          "over_1s": 0,
+          "max_s": 0.047721,
+          "median_s": 0.02954,
+          "p95_s": 0.045875
+        }
+      ]
+    }
+  },
+  "strict_latency_repeat": {
+    "service_sha256": "65afa92d5e7e45c41c7f4f95996e79b9b2974202120601948cabf62972467d7a",
+    "python": "3.12.16",
+    "platform": "Linux",
+    "cpu_count": 9,
+    "mode": "host-http-separate-process-no-docker",
+    "dataset": {
+      "teams": 20,
+      "deployments": 300,
+      "packages": 100,
+      "releases": 3000,
+      "advisories": 600,
+      "day": 179,
+      "open_exposures": 180000,
+      "scans_per_batch": 25,
+      "summaries_per_batch": 25
+    },
+    "results": [
+      {
+        "trial": 1,
+        "correct": 50,
+        "requests": 50,
+        "over_1s": 0,
+        "max_s": 0.144209,
+        "median_s": 0.119031,
+        "p95_s": 0.139091
+      },
+      {
+        "trial": 2,
+        "correct": 50,
+        "requests": 50,
+        "over_1s": 0,
+        "max_s": 0.038251,
+        "median_s": 0.021616,
+        "p95_s": 0.034827
+      },
+      {
+        "trial": 3,
+        "correct": 50,
+        "requests": 50,
+        "over_1s": 0,
+        "max_s": 0.040205,
+        "median_s": 0.023112,
+        "p95_s": 0.037496
+      }
+    ]
+  },
+  "strict_latency_repeat_exit": 0,
+  "benchmark_script_sha256": "149eab0ec7b967aa5bcc2107dd5d8c60d8cab5dfcda04e1ee5b12a52012c2868",
+  "limitations": [
+    "Linux host process only; Python 3.12.16, no Docker, no independent reviewer or official harness.",
+    "No 2-vCPU/3-GiB resource enforcement or separate client cgroup.",
+    "Synthetic full-open-volume fixture, day 179; not a reproduction of all 180 daily plans or the exact judged dataset.",
+    "Initial comparison used an earlier benchmark CLI revision with the same workload and measurement; strict confirmation uses the committed benchmark CLI."
+  ]
+}

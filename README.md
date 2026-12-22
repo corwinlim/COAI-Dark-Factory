@@ -17,3 +17,11 @@ Build and start each completed stage using its RUN.md. From the official kickoff
 ## Status
 
 The judged Exposure run and submission evidence are in progress. Only completed stages and authentic BAND evidence will be published here.
+
+## Post-submission engineering
+
+The competition candidate is preserved at
+[`32e20d38`](https://github.com/corwinlim/COAI-Dark-Factory/commit/32e20d38b96d0378a2130d61313c2d3075d4d0e0).
+Development after the entrant-reported submission is separate from the judged
+run. See [Build 16.1](docs/post-hackathon/BUILD16.md) for the reproducible scan
+optimization, benchmark evidence, and outstanding acceptance gates.

@@ -354,12 +354,19 @@ class State:
             if any(p['version'] not in self.releases.get(p['package'], {}) for p in body['packages']):
                 fail('unknown_release')
             deployment = self.deployments[target]
-            old_packages = {p['package'] for p in deployment['packages']}
-            deployment['packages'] = sorted(copy.deepcopy(body['packages']), key=lambda p: p['package'])
+            packages = sorted(body['packages'], key=lambda p: p['package'])
+            if packages != deployment['packages']:
+                old = {p['package']: p['version'] for p in deployment['packages']}
+                new = {p['package']: p['version'] for p in packages}
+                affected = {p for p in old.keys() | new.keys() if old.get(p) != new.get(p)}
+                deployment['packages'] = copy.deepcopy(packages)
+                aids = set().union(*(self.by_package.get(p, set()) for p in affected))
+                self.refresh([target], aids, day)
+                self.invalidate_domain_caches()
+            # A fresh unchanged scan is still an acknowledged durable event.
+            # Time advances in post(); summary_cache checks its own day, and
+            # plan_cache keys include the weekday and overdue boundary.
             deployment['last_scan_day'] = day
-            affected = old_packages | {p['package'] for p in body['packages']}
-            aids = set().union(*(self.by_package.get(p, set()) for p in affected))
-            self.refresh([target], aids, day)
             return 200, {'deployment': deployment}
         if route == 'changes':
             deployment = self.deployments[target]
@@ -413,6 +420,12 @@ class State:
             return 201, {'plan': plan}
         raise AssertionError(route)
 
+    def invalidate_domain_caches(self):
+        self.plan_cache.clear()
+        self.plan_boundaries = None
+        self.summary_cache = None
+        self.exposure_keys = None
+
     def post(self, caller, path, body, key):
         route, target = self.route('POST', path, caller)
         self.validate(route, body)
@@ -427,11 +440,8 @@ class State:
         try:
             result = self.mutate(route, target, body)
             self.day = max(self.day, body['day'])
-            if route not in ('plans', 'tokens'):
-                self.plan_cache.clear()
-                self.plan_boundaries = None
-                self.summary_cache = None
-                self.exposure_keys = None
+            if route not in ('plans', 'tokens', 'scans'):
+                self.invalidate_domain_caches()
         except Failure as exc:
             result = error(exc)
         result = copy.deepcopy(result)
