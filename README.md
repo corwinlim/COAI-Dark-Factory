@@ -25,3 +25,6 @@ The competition candidate is preserved at
 Development after the entrant-reported submission is separate from the judged
 run. See [Build 16.1](docs/post-hackathon/BUILD16.md) for the reproducible scan
 optimization, benchmark evidence, and outstanding acceptance gates.
+
+- [Build 16.2](docs/post-hackathon/BUILD16_2.md): post-submission full-volume
+  HTTP proof, isolated Docker runner, and pinned official-harness gate.

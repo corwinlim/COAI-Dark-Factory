@@ -1,0 +1,1163 @@
+{
+  "schema": "coai.build16.2.host-evidence.v1",
+  "mode": "linux-host-separate-process-no-docker",
+  "recorded_at": "2026-12-22T04:36:28.481845+00:00",
+  "source_commit": "02aa57a3e02a1948fe8a3cbcc72ff86caaca90f5",
+  "sha256": {
+    "stage-1/service.py": "65afa92d5e7e45c41c7f4f95996e79b9b2974202120601948cabf62972467d7a",
+    "stage-1/http_checks.py": "901fbe2ea6349dc3505d82ea9bfa885d282069eb48889c98452d9af481d9f3db",
+    "stage-1/isolated_probe.py": "03bf9ed6b26ea25c424d46db2651293eb110a64907881b9116be68ff74821d58"
+  },
+  "python": "3.12.16",
+  "synthetic_requests": 4488,
+  "forced_process_kills": 4,
+  "exit_codes": {
+    "before": 0,
+    "after": 0,
+    "load": 0,
+    "populated": 0,
+    "mixed": 0,
+    "mixed-restart": 0
+  },
+  "phases": [
+    {
+      "phase": "before",
+      "requests": 111,
+      "ordinary_max_s": 0.04757811000001766,
+      "transfer_max_s": 0.013517479000029198,
+      "over_1s": 0,
+      "over_10s_transfer": 0
+    },
+    {
+      "phase": "after",
+      "requests": 10,
+      "ordinary_max_s": 0.007160748999979205,
+      "transfer_max_s": 0.0035957179999854816,
+      "over_1s": 0,
+      "over_10s_transfer": 0
+    },
+    {
+      "phase": "load",
+      "requests": 4086,
+      "ordinary_max_s": 0.3716325909999796,
+      "transfer_max_s": 4.2186691680000195,
+      "over_1s": 0,
+      "over_10s_transfer": 0
+    },
+    {
+      "phase": "populated",
+      "requests": 52,
+      "ordinary_max_s": 0.26197592400001213,
+      "transfer_max_s": 0,
+      "over_1s": 0,
+      "over_10s_transfer": 0
+    },
+    {
+      "phase": "mixed",
+      "requests": 151,
+      "ordinary_max_s": 0.24954947000003358,
+      "transfer_max_s": 0,
+      "over_1s": 0,
+      "over_10s_transfer": 0
+    },
+    {
+      "phase": "mixed-restart",
+      "requests": 78,
+      "ordinary_max_s": 0.36886023499999965,
+      "transfer_max_s": 0,
+      "over_1s": 0,
+      "over_10s_transfer": 0
+    }
+  ],
+  "mixed_trials": [
+    {
+      "trial": 1,
+      "requests": 50,
+      "correct": 50,
+      "over_1s": 0,
+      "max_s": 0.1415937890000123,
+      "median_s": 0.1232172204999813,
+      "p95_s": 0.1396602840000014,
+      "measurements": [
+        {
+          "index": 0,
+          "kind": "scan",
+          "seconds": 0.1270021899999847,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 1,
+          "kind": "scan",
+          "seconds": 0.11544222700001683,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 2,
+          "kind": "scan",
+          "seconds": 0.12329241700001603,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 3,
+          "kind": "scan",
+          "seconds": 0.13912401600003932,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 4,
+          "kind": "scan",
+          "seconds": 0.1396602840000014,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 5,
+          "kind": "scan",
+          "seconds": 0.1415937890000123,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 6,
+          "kind": "scan",
+          "seconds": 0.1225381980000293,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 7,
+          "kind": "scan",
+          "seconds": 0.11731357900004014,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 8,
+          "kind": "scan",
+          "seconds": 0.11559095300003719,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 9,
+          "kind": "scan",
+          "seconds": 0.041084843000021465,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 10,
+          "kind": "scan",
+          "seconds": 0.12457582299998649,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 11,
+          "kind": "scan",
+          "seconds": 0.12450506700002961,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 12,
+          "kind": "scan",
+          "seconds": 0.12791293099996892,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 13,
+          "kind": "scan",
+          "seconds": 0.11375881099996832,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 14,
+          "kind": "scan",
+          "seconds": 0.1125981469999715,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 15,
+          "kind": "scan",
+          "seconds": 0.10933275100001083,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 16,
+          "kind": "scan",
+          "seconds": 0.11453037000001132,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 17,
+          "kind": "scan",
+          "seconds": 0.11307740099999819,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 18,
+          "kind": "scan",
+          "seconds": 0.1305740999999898,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 19,
+          "kind": "scan",
+          "seconds": 0.12295894999999746,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 20,
+          "kind": "scan",
+          "seconds": 0.11495319900001277,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 21,
+          "kind": "scan",
+          "seconds": 0.12792168599997922,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 22,
+          "kind": "scan",
+          "seconds": 0.12318875799996931,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 23,
+          "kind": "scan",
+          "seconds": 0.13072050800002444,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 24,
+          "kind": "scan",
+          "seconds": 0.12953295400001252,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 25,
+          "kind": "summary",
+          "seconds": 0.1242205740000486,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 26,
+          "kind": "summary",
+          "seconds": 0.12422217699997873,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 27,
+          "kind": "summary",
+          "seconds": 0.12171483299999863,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 28,
+          "kind": "summary",
+          "seconds": 0.12789139999995314,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 29,
+          "kind": "summary",
+          "seconds": 0.12670506399996384,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 30,
+          "kind": "summary",
+          "seconds": 0.11500935300000492,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 31,
+          "kind": "summary",
+          "seconds": 0.12048380999999608,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 32,
+          "kind": "summary",
+          "seconds": 0.12196259199998849,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 33,
+          "kind": "summary",
+          "seconds": 0.12075378699995554,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 34,
+          "kind": "summary",
+          "seconds": 0.12324568299999328,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 35,
+          "kind": "summary",
+          "seconds": 0.12434664599999223,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 36,
+          "kind": "summary",
+          "seconds": 0.11513501999996834,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 37,
+          "kind": "summary",
+          "seconds": 0.125180854000007,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 38,
+          "kind": "summary",
+          "seconds": 0.11207258500002126,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 39,
+          "kind": "summary",
+          "seconds": 0.1276157400000102,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 40,
+          "kind": "summary",
+          "seconds": 0.12177351000002545,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 41,
+          "kind": "summary",
+          "seconds": 0.12194061799999645,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 42,
+          "kind": "summary",
+          "seconds": 0.12778171100001146,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 43,
+          "kind": "summary",
+          "seconds": 0.12538065199998982,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 44,
+          "kind": "summary",
+          "seconds": 0.12475269599997318,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 45,
+          "kind": "summary",
+          "seconds": 0.10645089299998745,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 46,
+          "kind": "summary",
+          "seconds": 0.12688240799997175,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 47,
+          "kind": "summary",
+          "seconds": 0.11721106100003453,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 48,
+          "kind": "summary",
+          "seconds": 0.122181243,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 49,
+          "kind": "summary",
+          "seconds": 0.1405068749999714,
+          "correct": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "requests": 50,
+      "correct": 50,
+      "over_1s": 0,
+      "max_s": 0.03439765599995326,
+      "median_s": 0.02076120549997995,
+      "p95_s": 0.033332418999975744,
+      "measurements": [
+        {
+          "index": 0,
+          "kind": "scan",
+          "seconds": 0.020760153999958675,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 1,
+          "kind": "scan",
+          "seconds": 0.019812047000016264,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 2,
+          "kind": "scan",
+          "seconds": 0.02854158500002768,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 3,
+          "kind": "scan",
+          "seconds": 0.02931620900000098,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 4,
+          "kind": "scan",
+          "seconds": 0.018072161000020515,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 5,
+          "kind": "scan",
+          "seconds": 0.02456450400001131,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 6,
+          "kind": "scan",
+          "seconds": 0.026734203999978945,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 7,
+          "kind": "scan",
+          "seconds": 0.029095095000002402,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 8,
+          "kind": "scan",
+          "seconds": 0.019282723000003443,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 9,
+          "kind": "scan",
+          "seconds": 0.016450807000012446,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 10,
+          "kind": "scan",
+          "seconds": 0.02494987699998319,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 11,
+          "kind": "scan",
+          "seconds": 0.03439765599995326,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 12,
+          "kind": "scan",
+          "seconds": 0.01022357900001225,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 13,
+          "kind": "scan",
+          "seconds": 0.021792866999987837,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 14,
+          "kind": "scan",
+          "seconds": 0.033332418999975744,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 15,
+          "kind": "scan",
+          "seconds": 0.03188744400000587,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 16,
+          "kind": "scan",
+          "seconds": 0.020493167000040557,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 17,
+          "kind": "scan",
+          "seconds": 0.01754266800003279,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 18,
+          "kind": "scan",
+          "seconds": 0.03409634700000197,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 19,
+          "kind": "scan",
+          "seconds": 0.01574993799999902,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 20,
+          "kind": "scan",
+          "seconds": 0.02094870000001947,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 21,
+          "kind": "scan",
+          "seconds": 0.019697011000005205,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 22,
+          "kind": "scan",
+          "seconds": 0.02729981099997758,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 23,
+          "kind": "scan",
+          "seconds": 0.01635412300004191,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 24,
+          "kind": "scan",
+          "seconds": 0.022980948999986595,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 25,
+          "kind": "summary",
+          "seconds": 0.010455123999975058,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 26,
+          "kind": "summary",
+          "seconds": 0.01736127800000986,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 27,
+          "kind": "summary",
+          "seconds": 0.020762257000001227,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 28,
+          "kind": "summary",
+          "seconds": 0.02411196299999574,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 29,
+          "kind": "summary",
+          "seconds": 0.025710871000001134,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 30,
+          "kind": "summary",
+          "seconds": 0.019128404000014143,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 31,
+          "kind": "summary",
+          "seconds": 0.01736110799998869,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 32,
+          "kind": "summary",
+          "seconds": 0.02412294599997722,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 33,
+          "kind": "summary",
+          "seconds": 0.022228115000018533,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 34,
+          "kind": "summary",
+          "seconds": 0.010586519000014505,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 35,
+          "kind": "summary",
+          "seconds": 0.014999420000037844,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 36,
+          "kind": "summary",
+          "seconds": 0.010977451000030669,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 37,
+          "kind": "summary",
+          "seconds": 0.016083240000000387,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 38,
+          "kind": "summary",
+          "seconds": 0.020580795000000762,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 39,
+          "kind": "summary",
+          "seconds": 0.031390097000041806,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 40,
+          "kind": "summary",
+          "seconds": 0.02150353100000757,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 41,
+          "kind": "summary",
+          "seconds": 0.023137273999964236,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 42,
+          "kind": "summary",
+          "seconds": 0.019997223000018494,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 43,
+          "kind": "summary",
+          "seconds": 0.009568131999969864,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 44,
+          "kind": "summary",
+          "seconds": 0.027129602999991675,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 45,
+          "kind": "summary",
+          "seconds": 0.007824261999985538,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 46,
+          "kind": "summary",
+          "seconds": 0.0265601100000481,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 47,
+          "kind": "summary",
+          "seconds": 0.014249763999998777,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 48,
+          "kind": "summary",
+          "seconds": 0.01438114500001575,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 49,
+          "kind": "summary",
+          "seconds": 0.02254129099998181,
+          "correct": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "requests": 50,
+      "correct": 50,
+      "over_1s": 0,
+      "max_s": 0.07833918299996867,
+      "median_s": 0.0611060269999939,
+      "p95_s": 0.07598326599998018,
+      "measurements": [
+        {
+          "index": 0,
+          "kind": "scan",
+          "seconds": 0.01791630799999666,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 1,
+          "kind": "scan",
+          "seconds": 0.011487700999964545,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 2,
+          "kind": "scan",
+          "seconds": 0.07833918299996867,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 3,
+          "kind": "scan",
+          "seconds": 0.02539303700001483,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 4,
+          "kind": "scan",
+          "seconds": 0.06033314100000098,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 5,
+          "kind": "scan",
+          "seconds": 0.07581697300003043,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 6,
+          "kind": "scan",
+          "seconds": 0.06834428500002332,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 7,
+          "kind": "scan",
+          "seconds": 0.07808397400003741,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 8,
+          "kind": "scan",
+          "seconds": 0.07493775999995478,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 9,
+          "kind": "scan",
+          "seconds": 0.013467608999974345,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 10,
+          "kind": "scan",
+          "seconds": 0.06837582800000064,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 11,
+          "kind": "scan",
+          "seconds": 0.013617346999978963,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 12,
+          "kind": "scan",
+          "seconds": 0.060401727999988,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 13,
+          "kind": "scan",
+          "seconds": 0.07598326599998018,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 14,
+          "kind": "scan",
+          "seconds": 0.0714124399999605,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 15,
+          "kind": "scan",
+          "seconds": 0.01965079199999309,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 16,
+          "kind": "scan",
+          "seconds": 0.07540117900003906,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 17,
+          "kind": "scan",
+          "seconds": 0.021048819000043295,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 18,
+          "kind": "scan",
+          "seconds": 0.018573547000016788,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 19,
+          "kind": "scan",
+          "seconds": 0.07154496200001859,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 20,
+          "kind": "scan",
+          "seconds": 0.06030678799999123,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 21,
+          "kind": "scan",
+          "seconds": 0.06491391800000201,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 22,
+          "kind": "scan",
+          "seconds": 0.02019090999999662,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 23,
+          "kind": "scan",
+          "seconds": 0.06655035399995768,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 24,
+          "kind": "scan",
+          "seconds": 0.0660795969999981,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 25,
+          "kind": "summary",
+          "seconds": 0.061810325999999804,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 26,
+          "kind": "summary",
+          "seconds": 0.016055682999990495,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 27,
+          "kind": "summary",
+          "seconds": 0.0690068570000335,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 28,
+          "kind": "summary",
+          "seconds": 0.014974132999952872,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 29,
+          "kind": "summary",
+          "seconds": 0.06454004099998656,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 30,
+          "kind": "summary",
+          "seconds": 0.013020407999988493,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 31,
+          "kind": "summary",
+          "seconds": 0.06720503999997618,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 32,
+          "kind": "summary",
+          "seconds": 0.0697750420000034,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 33,
+          "kind": "summary",
+          "seconds": 0.021415730000001076,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 34,
+          "kind": "summary",
+          "seconds": 0.06633242999998856,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 35,
+          "kind": "summary",
+          "seconds": 0.0618979259999719,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 36,
+          "kind": "summary",
+          "seconds": 0.0638072799999918,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 37,
+          "kind": "summary",
+          "seconds": 0.010385325000015655,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 38,
+          "kind": "summary",
+          "seconds": 0.01671404800003984,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 39,
+          "kind": "summary",
+          "seconds": 0.009229423000022052,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 40,
+          "kind": "summary",
+          "seconds": 0.06655968299997994,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 41,
+          "kind": "summary",
+          "seconds": 0.06657580699999244,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 42,
+          "kind": "summary",
+          "seconds": 0.07043185399999174,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 43,
+          "kind": "summary",
+          "seconds": 0.01516314900004545,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 44,
+          "kind": "summary",
+          "seconds": 0.06295871099996475,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 45,
+          "kind": "summary",
+          "seconds": 0.017688910999993368,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 46,
+          "kind": "summary",
+          "seconds": 0.016328724999993938,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 47,
+          "kind": "summary",
+          "seconds": 0.012068265999971572,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 48,
+          "kind": "summary",
+          "seconds": 0.011466600000005656,
+          "correct": true,
+          "error": null
+        },
+        {
+          "index": 49,
+          "kind": "summary",
+          "seconds": 0.012718608999989556,
+          "correct": true,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "unit_tests": {
+    "stage1": 10,
+    "gate": 9,
+    "failed": 0
+  },
+  "scope": "No Docker, no 2-CPU/3-GiB enforcement, no official harness execution, no external independent review."
+}
