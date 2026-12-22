@@ -1,4 +1,4 @@
-name: Post-submission Build 16.2 technical gate
+name: Post-submission Build 16.3 technical gate
 
 on:
   push:
@@ -47,7 +47,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: build16-2-technical-gate-${{ github.run_id }}-${{ github.run_attempt }}
+          name: build16-3-technical-gate-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/coai-gate-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: warn
           retention-days: 14

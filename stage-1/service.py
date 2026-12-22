@@ -1,11 +1,14 @@
 """Exposure HTTP service. No runtime network clients or third-party dependencies."""
+import argparse
 import copy
+import hmac
 from bisect import bisect_right
 import json
 import os
 import re
 import sqlite3
 import threading
+import time
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit, parse_qs, unquote
@@ -13,6 +16,13 @@ from urllib.parse import urlsplit, parse_qs, unquote
 ID = re.compile(r'[A-Za-z0-9_.:-]{1,64}\Z', re.ASCII)
 PACKAGE = re.compile(r'[a-z0-9][a-z0-9-]{0,63}\Z', re.ASCII)
 UNCONFIGURED = object()
+# The public contest contract needs unauthenticated transfer controls. Only
+# harness mode enables them; service mode must be provisioned offline.
+BODY_LIMIT = 1024 * 1024
+TRANSFER_LIMIT = 32 * 1024 * 1024
+MAX_CONNECTIONS = 64
+IO_TIMEOUT = 10
+MODES = ('harness', 'service')
 VERSION = re.compile(r'(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\Z', re.ASCII)
 
 
@@ -144,10 +154,13 @@ class State:
     def authenticate(self, header):
         if not header or not header.startswith('Bearer '):
             fail('unauthenticated', 401)
-        value = header[7:]
+        value = header[7:].encode('utf-8', 'surrogatepass')
+        matched = None
         for caller, current in self.callers.items():
-            if current == value:
-                return caller
+            if hmac.compare_digest(current.encode('utf-8', 'surrogatepass'), value):
+                matched = caller
+        if matched is not None:
+            return matched
         fail('unauthenticated', 401)
 
     def route(self, method, path, caller):
@@ -455,7 +468,10 @@ class Store:
     The log is the sole durable source; replay also independently validates imports.
     SQLite FULL synchronization makes a transaction survive process termination.
     """
-    def __init__(self, path):
+    def __init__(self, path, mode='harness'):
+        if mode not in MODES:
+            raise ValueError('invalid exposure mode')
+        self.mode = mode
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         self.db = sqlite3.connect(path, check_same_thread=False)
         self.db.execute('PRAGMA journal_mode=WAL')
@@ -490,11 +506,24 @@ class Store:
             self.db.executemany('INSERT INTO events(value) VALUES (?)', values)
         self.events, self.state = events, state
 
+    def provision(self, body):
+        """Offline bootstrap, never replaces existing event history."""
+        state = State(body)
+        event = {'reset': body}
+        with self.lock, self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            if self.db.execute('SELECT 1 FROM events LIMIT 1').fetchone():
+                fail('already_provisioned')
+            self.db.execute('INSERT INTO events(value) VALUES (?)', (encode(event),))
+        self.events, self.state = [event], state
+
     def request(self, method, path, query, auth, raw, key):
         if method == 'GET' and path == '/health':
             return 200, {'status': 'ok'}
         with self.lock:
             if path.startswith('/_test/'):
+                if self.mode != 'harness':
+                    fail('not_found', 404)
                 if method == 'GET' and path == '/_test/export':
                     # Past events are immutable. A list snapshot remains stable
                     # when later requests append events or replace the log.
@@ -537,9 +566,38 @@ class Server(ThreadingHTTPServer):
     request_queue_size = 128
     daemon_threads = True
 
+    def __init__(self, *args, **kwargs):
+        self.slots = threading.BoundedSemaphore(MAX_CONNECTIONS)
+        super().__init__(*args, **kwargs)
+
+    def get_request(self):
+        connection, client = super().get_request()
+        connection.settimeout(IO_TIMEOUT)
+        return connection, client
+
+    def process_request(self, request, client_address):
+        if not self.slots.acquire(blocking=False):
+            # Do not allocate unbounded request threads. Overload is a close,
+            # not an acknowledged domain mutation.
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self.slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.slots.release()
+
 
 class Handler(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
+    server_version = 'Exposure'
+    sys_version = ''
 
     def log_message(self, *_args):
         pass  # Never log tokens, request bodies or query data.
@@ -550,26 +608,63 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         self.handle_request()
 
+    def handle_expect_100(self):
+        self.send_error(417)
+        self.close_connection = True
+        return False
+
+    def read_body(self, length):
+        # read1 avoids blocking until the whole body arrives. Enforce an
+        # absolute body deadline in addition to per-socket idle timeout.
+        deadline = time.monotonic() + IO_TIMEOUT
+        raw = bytearray()
+        while len(raw) < length:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError
+            self.connection.settimeout(remaining)
+            chunk = self.rfile.read1(min(length - len(raw), 65536))
+            require(bool(chunk))
+            raw.extend(chunk)
+        self.connection.settimeout(IO_TIMEOUT)
+        return bytes(raw)
+
     def handle_request(self):
         try:
             split = urlsplit(self.path)
+            require(self.path.startswith('/') and not split.scheme and not split.netloc and not split.fragment)
+            test_route = split.path.startswith('/_test/')
+            if test_route and self.server.store.mode != 'harness':
+                fail('not_found', 404)
+            auths = self.headers.get_all('Authorization', [])
+            if len(auths) > 1:
+                fail('unauthenticated', 401)
+            auth = auths[0] if auths else None
             raw = b''
+            if self.command == 'POST' and not test_route:
+                # Authorization and path precedence also hold for malformed JSON.
+                with self.server.store.lock:
+                    caller = self.server.store.state.authenticate(auth)
+                    self.server.store.state.route('POST', split.path, caller)
+            lengths = self.headers.get_all('Content-Length', [])
+            require(not self.headers.get_all('Transfer-Encoding', []))
+            require(len(lengths) <= 1)
             if self.command == 'POST':
-                # Authorization and path precedence must also hold for malformed JSON.
-                if not split.path.startswith('/_test/'):
-                    with self.server.store.lock:
-                        caller = self.server.store.state.authenticate(self.headers.get('Authorization'))
-                        self.server.store.state.route('POST', split.path, caller)
-                length = self.headers.get('Content-Length')
-                require(length is not None and re.fullmatch(r'[0-9]+', length) is not None)
-                require(len(length) <= 10)
-                require(not self.headers.get('Transfer-Encoding'))
-                raw = self.rfile.read(int(length))
-                require(len(raw) == int(length))
+                require(len(lengths) == 1 and re.fullmatch(r'[0-9]{1,10}', lengths[0]) is not None)
+                length = int(lengths[0])
+                limit = TRANSFER_LIMIT if test_route else BODY_LIMIT
+                if length > limit:
+                    fail('payload_too_large', 413)
+                raw = self.read_body(length)
+            else:
+                require(not lengths or lengths[0] == '0')
+            keys = self.headers.get_all('Idempotency-Key', [])
+            require(len(keys) <= 1)
             result = self.server.store.request(self.command, split.path,
-                                               parse_qs(split.query, keep_blank_values=True),
-                                               self.headers.get('Authorization'), raw,
-                                               self.headers.get('Idempotency-Key'))
+                                               parse_qs(split.query, keep_blank_values=True, max_num_fields=32),
+                                               auth, raw, keys[0] if keys else None)
+        except TimeoutError:
+            result = error(Failure(408, 'request_timeout'))
         except Failure as exc:
             result = error(exc)
         except (ValueError, UnicodeError, RecursionError):
@@ -582,17 +677,43 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(status)
             self.send_header('Content-Type', 'application/json')
             self.send_header('Content-Length', str(len(data)))
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('X-Content-Type-Options', 'nosniff')
             # Closing prevents unread invalid/unauthorized bodies becoming requests.
             self.send_header('Connection', 'close')
             self.end_headers()
             self.wfile.write(data)
-        except (BrokenPipeError, ConnectionResetError):
+        except (BrokenPipeError, ConnectionResetError, TimeoutError):
             pass
         self.close_connection = True
 
 
 def main():
-    store = Store(os.environ.get('STATE_PATH', '/data/exposure.sqlite3'))
+    parser = argparse.ArgumentParser(description='Exposure Stage 1')
+    parser.add_argument('--provision', metavar='RESET_FILE',
+                        help='offline one-time initialization of a new service database')
+    args = parser.parse_args()
+    mode = os.environ.get('EXPOSURE_MODE', 'harness')
+    if mode not in MODES:
+        parser.error('EXPOSURE_MODE must be harness or service')
+    os.umask(0o077)
+    store = Store(os.environ.get('STATE_PATH', '/data/exposure.sqlite3'), mode)
+    if args.provision:
+        if mode != 'service':
+            parser.error('offline provisioning requires EXPOSURE_MODE=service')
+        try:
+            with open(args.provision, 'rb') as f:
+                raw = f.read(TRANSFER_LIMIT + 1)
+            require(len(raw) <= TRANSFER_LIMIT)
+            store.provision(parse(raw))
+        except (OSError, Failure, sqlite3.Error):
+            parser.exit(1, 'Provisioning rejected; database not reset.\n')
+        finally:
+            store.db.close()
+        return
+    if mode == 'service' and not store.events:
+        store.db.close()
+        parser.exit(1, 'Service mode requires an offline-provisioned database.\n')
     server = Server(('0.0.0.0', int(os.environ.get('PORT', '8080'))), Handler)
     server.store = store
     server.serve_forever()

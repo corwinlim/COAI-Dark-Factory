@@ -6,6 +6,8 @@ service's CPU/memory cgroup. Only synthetic credentials/data are used.
 import argparse
 import concurrent.futures
 import json
+import urllib.request
+import urllib.error
 from pathlib import Path
 import statistics
 import threading
@@ -82,15 +84,42 @@ def mixed_restart():
     print('75 mixed scan retries remained durable and idempotent after SIGKILL: PASS')
 
 
+def secured():
+    # Exact populated synthetic state from the preceding harness-mode phases.
+    # No test-only route may disclose or replace it, even for an ops caller.
+    summary()
+    for method, path in (('GET', '/_test/export'), ('POST', '/_test/reset'),
+                         ('POST', '/_test/import')):
+        for auth in (None, 'Bearer fixture-ops'):
+            headers = {} if auth is None else {'Authorization': auth}
+            req = urllib.request.Request(probe.BASE + path,
+                                         data=b'{}' if method == 'POST' else None,
+                                         headers=headers, method=method)
+            start = time.monotonic()
+            try:
+                response = urllib.request.urlopen(req, timeout=10)
+            except urllib.error.HTTPError as exc:
+                response = exc
+            with response:
+                body = json.loads(response.read())
+                if response.status != 404 or body.get('error', {}).get('code') != 'not_found':
+                    raise AssertionError('service mode control route not denied')
+            probe.TIMES.append((path, time.monotonic() - start))
+    probe.request('GET', '/summary', caller='unknown-token', expected=401)
+    probe.request('GET', '/deployments/d001', caller='fixture-team-0', expected=404)
+    summary()
+    print('Service-mode test controls denied, auth enforced, populated state unchanged: PASS')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('phase', choices=['before', 'after', 'load', 'populated',
-                                          'mixed', 'mixed-restart'])
+                                          'mixed', 'mixed-restart', 'secured'])
     parser.add_argument('--url', default='http://exposure:8173')
     args = parser.parse_args()
     probe.BASE = args.url.rstrip('/')
     modes = {'before': probe.before, 'after': probe.after, 'load': probe.load,
-             'populated': probe.populated, 'mixed': mixed, 'mixed-restart': mixed_restart}
+             'populated': probe.populated, 'mixed': mixed, 'mixed-restart': mixed_restart, 'secured': secured}
     modes[args.phase]()
     ordinary = [t for p, t in probe.TIMES if p not in ('/_test/reset', '/_test/import')]
     transfers = [t for p, t in probe.TIMES if p in ('/_test/reset', '/_test/import')]

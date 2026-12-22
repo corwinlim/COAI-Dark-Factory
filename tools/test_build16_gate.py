@@ -1,7 +1,7 @@
 """Negative tests for the post-submission technical gate, no Docker required."""
 import copy
 import unittest
-from build16_gate import strict_report, validate_phase, validate_trials
+from build16_gate import Gate, strict_report, validate_phase, validate_trials
 
 REV = 'a' * 40
 
@@ -12,7 +12,8 @@ def report():
             'stages': {'1': 'pass'}, 'highest_contiguous': 1, 'pytest_args': [],
             'implementation_stage': '1', 'overshoot': None, 'claimed_stage': '1',
             'share': 1.0, 'suite_digest': 'b' * 64,
-            'checks': {'1': {'collected': 4, 'passed': 4}}}
+            'checks': {'1': dict(collected=4, passed=4, failed=0, errors=0, skipped=0,
+                                 deselected=0, xfailed=0, leaks=0, fabrications=0)}}
 
 
 def trial_receipts():
@@ -39,12 +40,33 @@ class GateTests(unittest.TestCase):
                 strict_report(dict(report(), **patch), REV)
 
     def test_missing_and_malformed_counts(self):
-        for counts in ({}, {'collected': 0, 'passed': 0}, {'collected': 4, 'passed': 3},
-                       {'collected': True, 'passed': True}, {'collected': 4, 'passed': 4, 'skipped': 1},
-                       {'collected': 4, 'passed': 4, 'errors': 1},
-                       {'collected': 4, 'passed': 4, 'xpassed': 1}):
-            with self.subTest(counts=counts), self.assertRaises(ValueError):
-                strict_report(dict(report(), checks={'1': counts}), REV)
+        baseline = report()['checks']['1']
+        for patch in ({'collected': 0, 'passed': 0}, {'passed': 3},
+                      {'collected': True, 'passed': True}, {'skipped': 1},
+                      {'errors': 1}, {'xpassed': 1}, {'leaks': 1}, {'fabrications': 1}):
+            with self.subTest(patch=patch), self.assertRaises(ValueError):
+                strict_report(dict(report(), checks={'1': dict(baseline, **patch)}), REV)
+        for key in ('failed', 'errors', 'skipped', 'deselected', 'xfailed', 'leaks', 'fabrications'):
+            partial = dict(baseline)
+            del partial[key]
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                strict_report(dict(report(), checks={'1': partial}), REV)
+
+    def test_security_config_rejects_relaxations(self):
+        good = {'HostConfig': {'Privileged': False, 'ReadonlyRootfs': True,
+                               'CapDrop': ['ALL'], 'CapAdd': None,
+                               'SecurityOpt': ['no-new-privileges'], 'PidsLimit': 128, 'PidMode': ''},
+                'Config': {'User': '10001:10001', 'Env': ['EXPOSURE_MODE=service']}}
+        self.assertTrue(Gate.security_config(good, 'service')['read_only_root'])
+        for patch in ({'Privileged': True}, {'ReadonlyRootfs': False}, {'CapDrop': []},
+                      {'CapAdd': ['NET_ADMIN']}, {'SecurityOpt': []}, {'PidsLimit': -1},
+                      {'PidMode': 'host'}):
+            with self.subTest(patch=patch), self.assertRaises(ValueError):
+                Gate.security_config(dict(good, HostConfig=dict(good['HostConfig'], **patch)), 'service')
+        for patch in ({'User': '0:0'}, {'Env': ['EXPOSURE_MODE=harness']},
+                      {'Env': ['EXPOSURE_MODE=service', 'EXPOSURE_MODE=harness']}):
+            with self.subTest(patch=patch), self.assertRaises(ValueError):
+                Gate.security_config(dict(good, Config=dict(good['Config'], **patch)), 'service')
 
     def test_missing_suite_digest(self):
         r = report()

@@ -15,6 +15,7 @@ import sys
 import time
 import uuid
 
+BASE_IMAGE = 'python:3.14-slim@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76'
 HARNESS_REV = 'eaa253c6a54a2c5bb65bc094519f5508f76f1979'
 SHA = re.compile(r'[0-9a-f]{40}\Z')
 
@@ -48,8 +49,8 @@ def strict_report(report, revision):
     collected, passed = counts.get('collected'), counts.get('passed')
     if type(collected) is not int or type(passed) is not int or collected <= 0 or passed != collected:
         raise ValueError('not every shipped stage-1 check passed')
-    for key in ('failed', 'errors', 'skipped', 'deselected', 'xfailed', 'xpassed'):
-        value = counts.get(key, 0)
+    for key in ('failed', 'errors', 'skipped', 'deselected', 'xfailed', 'leaks', 'fabrications', 'xpassed'):
+        value = counts.get(key, 0 if key == 'xpassed' else None)
         if type(value) is not int or value != 0:
             raise ValueError('non-green count: ' + key)
     if not re.fullmatch(r'[0-9a-f]{64}', str(report.get('suite_digest', ''))):
@@ -108,7 +109,7 @@ class Gate:
         self.data = self.name + '-data'
         self.probes = self.name + '-probes'
         self.cleanup = []
-        self.report = {'schema': 'coai.build16.2.v1', 'run_id': self.run_id,
+        self.report = {'schema': 'coai.build16.3.v1', 'run_id': self.run_id,
                        'candidate_revision': revision, 'harness_revision': HARNESS_REV,
                        'started_at': utc(), 'technical_gate': 'HOLD',
                        'release_gate': 'HOLD', 'checks': {}, 'resources': {'prefix': self.name},
@@ -172,7 +173,11 @@ class Gate:
         self.verify_checkout(self.repo, self.revision)
         self.verify_checkout(self.harness, HARNESS_REV)
         source = self.repo / 'stage-1/service.py'
-        return {'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest()}
+        dockerfile = self.repo / 'stage-1/Dockerfile'
+        if dockerfile.read_text(encoding='utf-8').splitlines()[0] != 'FROM ' + BASE_IMAGE:
+            raise ValueError('base image digest is not pinned to reviewed build')
+        return {'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+                'base_image': BASE_IMAGE, 'dockerfile_sha256': hashlib.sha256(dockerfile.read_bytes()).hexdigest()}
 
     def unit_tests(self):
         stage = self.cmd('stage1-unittest', [sys.executable, '-m', 'unittest', '-v'],
@@ -180,7 +185,7 @@ class Gate:
         gate = self.cmd('gate-unittest', [sys.executable, '-m', 'unittest', 'discover', '-s', 'tools',
                                          '-p', 'test_build16_gate.py', '-v'], cwd=self.repo)
         counts = {}
-        for name, result, minimum in (('stage1', stage, 10), ('gate', gate, 8)):
+        for name, result, minimum in (('stage1', stage, 21), ('gate', gate, 10)):
             match = re.search(r'Ran (\d+) tests? in ', result.stdout)
             if not match or int(match[1]) < minimum:
                 raise RuntimeError('expected regression tests did not execute: ' + name)
@@ -203,7 +208,23 @@ class Gate:
             time.sleep(.25)
         raise RuntimeError('service health exceeded 60 seconds: ' + label)
 
-    def check_isolation(self, container):
+    @staticmethod
+    def security_config(container, mode):
+        host = container['HostConfig']
+        cfg = container['Config']
+        opts = host.get('SecurityOpt') or []
+        if (host.get('Privileged') is not False or host.get('ReadonlyRootfs') is not True
+                or {x.upper() for x in (host.get('CapDrop') or [])} != {'ALL'}
+                or host.get('CapAdd')
+                or not any(x in opts for x in ('no-new-privileges', 'no-new-privileges:true'))
+                or host.get('PidsLimit') != 128 or host.get('PidMode') == 'host'
+                or cfg.get('User') != '10001:10001'
+                or [e for e in cfg.get('Env', []) if e.startswith('EXPOSURE_MODE=')] != ['EXPOSURE_MODE=' + mode]):
+            raise ValueError('service security configuration mismatch')
+        return {'read_only_root': True, 'cap_drop': 'ALL', 'no_new_privileges': True,
+                'privileged': False, 'pids_limit': 128, 'user': cfg['User'], 'mode': mode}
+
+    def check_isolation(self, container, mode='harness'):
         host = container['HostConfig']
         if (host.get('NanoCpus') != 2_000_000_000 or host.get('Memory') != 3 * 1024**3
                 or host.get('MemorySwap') != 3 * 1024**3):
@@ -215,15 +236,16 @@ class Gate:
             raise ValueError('service network mismatch')
         mounted = [m for m in container['Mounts']
                    if m['Destination'] == '/data' and m.get('Name') == self.data]
-        if len(mounted) != 1:
+        if len(mounted) != 1 or len(container['Mounts']) != 1 or mounted[0].get('RW') is not True:
             raise ValueError('service data volume mismatch')
+        security = self.security_config(container, mode)
         network = self.inspect(self.network)
         if network.get('Internal') is not True:
             raise ValueError('service network is not internal')
         return {'service_id': container['Id'], 'image_id': container['Image'],
                 'nano_cpus': host['NanoCpus'], 'memory_bytes': host['Memory'], 'memory_swap_bytes': host['MemorySwap'],
                 'network_id': network['Id'], 'internal_network': True,
-                'published_ports': False, 'data_volume': self.data}
+                'published_ports': False, 'data_volume': self.data, 'security': security}
 
     def phase(self, name):
         container = self.name + '-client-' + name
@@ -238,7 +260,8 @@ class Gate:
         self.docker('create-client-' + name, *args)
         self.cleanup.append(('container', container))
         meta = self.inspect(container)
-        if (meta['Id'] == self.report['resources']['service_id']
+        if (meta['Id'] in (self.report['resources']['service_id'],
+                                  self.report['resources'].get('secured_service', {}).get('service_id'))
                 or meta['HostConfig'].get('NetworkMode') not in
                     (self.network, self.report['resources']['network_id'])
                 or meta['HostConfig'].get('PortBindings')
@@ -269,6 +292,29 @@ class Gate:
         self.check_isolation(self.inspect(self.service))
         self.healthy(label)
 
+    def start_service(self, mode):
+        self.docker('start-service-' + mode, 'run', '-d', '--name', self.service,
+                    '--cpus', '2', '--memory', '3g', '--memory-swap', '3g',
+                    '--network', self.network, '--network-alias', 'exposure',
+                    '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
+                    '--pids-limit', '128',
+                    '--mount', f'type=volume,source={self.data},target=/data',
+                    '-e', 'PORT=8173', '-e', 'EXPOSURE_MODE=' + mode, self.image)
+        self.cleanup.append(('container', self.service))
+        return self.check_isolation(self.inspect(self.service), mode)
+
+    def runtime_security(self, mode):
+        result = self.docker('runtime-security-' + mode, 'exec', self.service, 'python', '-c',
+            'import json,os,stat; s=dict(line.split(":",1) for line in open("/proc/self/status") if ":" in line); '
+            'print(json.dumps({"uid":os.getuid(),"cap_eff":int(s["CapEff"].strip(),16),'
+            '"no_new_privs":int(s["NoNewPrivs"].strip()),'
+            '"data_mode":stat.S_IMODE(os.stat("/data").st_mode),'
+            '"db_mode":stat.S_IMODE(os.stat(os.environ["STATE_PATH"]).st_mode)}))')
+        result = json.loads(result.stdout)
+        if result != {'uid': 10001, 'cap_eff': 0, 'no_new_privs': 1, 'data_mode': 0o700, 'db_mode': 0o600}:
+            raise ValueError('runtime privilege or file mode mismatch')
+        return result
+
     def isolated(self):
         self.docker('docker-version', 'version', '--format', '{{.Server.Version}}')
         self.docker('build', 'build', '--tag', self.image, self.repo / 'stage-1', timeout=900)
@@ -278,12 +324,7 @@ class Gate:
         for volume in (self.data, self.probes):
             self.docker('volume-' + volume, 'volume', 'create', volume)
             self.cleanup.append(('volume', volume))
-        self.docker('start-service', 'run', '-d', '--name', self.service, '--cpus', '2',
-                    '--memory', '3g', '--memory-swap', '3g', '--network', self.network, '--network-alias', 'exposure',
-                    '--mount', f'type=volume,source={self.data},target=/data',
-                    '-e', 'PORT=8173', self.image)
-        self.cleanup.append(('container', self.service))
-        self.report['resources'].update(self.check_isolation(self.inspect(self.service)))
+        self.report['resources'].update(self.start_service('harness'))
         # Verify the actual bytes executing in the container, not the image tag.
         checksum = self.docker('container-source', 'exec', self.service, 'python', '-c',
                                'import hashlib,os; print(hashlib.sha256(open("/app/service.py","rb").read()).hexdigest()); print(os.getuid())').stdout.splitlines()
@@ -292,12 +333,36 @@ class Gate:
         self.report['resources']['container_source_sha256'] = checksum[0]
         self.report['resources']['uid'] = 10001
         self.healthy('initial')
+        self.report['resources']['runtime_security_harness'] = self.runtime_security('harness')
+        self.docker('runtime-versions', 'exec', self.service, 'python', '-c',
+                    'import sys,sqlite3; print(sys.version); print(sqlite3.sqlite_version)')
+        inventory = self.docker('os-package-inventory', 'exec', self.service, 'dpkg-query', '-W',
+                                '-f=${Package}\t${Version}\n').stdout
+        if not inventory.strip():
+            raise ValueError('empty package inventory')
+        self.report['resources']['os_package_inventory'] = {
+            'packages': len(inventory.splitlines()),
+            'sha256': hashlib.sha256(inventory.encode()).hexdigest(),
+            'scope': 'inventory only; not a CVE scan'}
         for phase, kill in [('before', False), ('after', True), ('load', False),
                             ('populated', True), ('mixed', True), ('mixed-restart', True)]:
             if kill:
                 self.restart(phase)
             self.phase(phase)
-        return {'synthetic_full_volume_phases': 6, 'mixed_requests': 150, 'forced_restarts': 4}
+        # Reuse only the per-run synthetic volume, never any user database.
+        # Retire the old container before reusing its network alias.
+        self.docker('stop-harness-service', 'stop', self.service)
+        self.docker('retire-harness-service', 'rm', self.service)
+        self.cleanup.remove(('container', self.service))
+        self.report['resources']['harness_service_retired'] = True
+        self.service = self.name + '-secured-service'
+        security = self.start_service('service')
+        self.report['resources']['secured_service'] = security
+        self.healthy('secured')
+        self.report['resources']['runtime_security_service'] = self.runtime_security('service')
+        self.phase('secured')
+        return {'synthetic_full_volume_phases': 6, 'mixed_requests': 150,
+                'forced_restarts': 4, 'secured_mode_phase': 'PASS'}
 
     def remove_resources(self):
         failures = []

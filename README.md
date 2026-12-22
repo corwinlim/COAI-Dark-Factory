@@ -28,3 +28,6 @@ optimization, benchmark evidence, and outstanding acceptance gates.
 
 - [Build 16.2](docs/post-hackathon/BUILD16_2.md): post-submission full-volume
   HTTP proof, isolated Docker runner, and pinned official-harness gate.
+- [Build 16.3](docs/post-hackathon/BUILD16_3.md): explicit harness/service
+  safety boundary, HTTP resource bounds, restricted container and pinned base
+  image. Release remains on HOLD; these are post-submission changes only.
