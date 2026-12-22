@@ -17,3 +17,17 @@ Build and start each completed stage using its RUN.md. From the official kickoff
 ## Status
 
 The judged Exposure run and submission evidence are in progress. Only completed stages and authentic BAND evidence will be published here.
+
+## Post-submission engineering
+
+The competition candidate is preserved at
+[`32e20d38`](https://github.com/corwinlim/COAI-Dark-Factory/commit/32e20d38b96d0378a2130d61313c2d3075d4d0e0).
+Development after the entrant-reported submission is separate from the judged
+run. See [Build 16.1](docs/post-hackathon/BUILD16.md) for the reproducible scan
+optimization, benchmark evidence, and outstanding acceptance gates.
+
+- [Build 16.2](docs/post-hackathon/BUILD16_2.md): post-submission full-volume
+  HTTP proof, isolated Docker runner, and pinned official-harness gate.
+- [Build 16.3](docs/post-hackathon/BUILD16_3.md): explicit harness/service
+  safety boundary, HTTP resource bounds, restricted container and pinned base
+  image. Release remains on HOLD; these are post-submission changes only.
