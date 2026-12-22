@@ -1,0 +1,61 @@
+{
+  "schema": "coai.build16.2.archived-ci-evidence.v1",
+  "scope": "Post-submission developer verification only. Not competition submission evidence or independent sign-off.",
+  "candidate_revision": "183850e523dfddc9df21fdfd5cb14ca8e9509591",
+  "workflow_run_id": 50973815998,
+  "workflow_job_id": 157365390678,
+  "artifact_id": 17510664005,
+  "artifact_url": "https://github.com/corwinlim/COAI-Dark-Factory/actions/runs/50973815998/artifacts/17510664005",
+  "artifact_sha256": "8d3f94b8bd1e214cb1eb7b80d2c7aee63a3c724e2507bea126e64debdec948f7",
+  "artifact_expires_at": "2027-01-05T04:40:35Z",
+  "artifact_file_count": 52,
+  "preservation": "Selected receipt files are stored as exact UTF-8 text; original complete archive is linked above.",
+  "files": {
+    "gate.json": {
+      "sha256": "65bd5335a9520dd1d754cc3afc25547d93ff2830d2bda51483765c96f2853b81",
+      "utf8": "{\n  \"schema\": \"coai.build16.2.v1\",\n  \"run_id\": \"0e6e7e8fd9f84eae\",\n  \"candidate_revision\": \"183850e523dfddc9df21fdfd5cb14ca8e9509591\",\n  \"harness_revision\": \"eaa253c6a54a2c5bb65bc094519f5508f76f1979\",\n  \"started_at\": \"2026-12-22T04:38:59.375590+00:00\",\n  \"technical_gate\": \"PASS\",\n  \"release_gate\": \"HOLD\",\n  \"checks\": {\n    \"provenance\": {\n      \"status\": \"PASS\",\n      \"result\": {\n        \"source_sha256\": \"65afa92d5e7e45c41c7f4f95996e79b9b2974202120601948cabf62972467d7a\"\n      }\n    },\n    \"unit_tests\": {\n      \"status\": \"PASS\",\n      \"result\": {\n        \"stage1\": 10,\n        \"gate\": 9\n      }\n    },\n    \"isolated_docker\": {\n      \"status\": \"PASS\",\n      \"result\": {\n        \"synthetic_full_volume_phases\": 6,\n        \"mixed_requests\": 150,\n        \"forced_restarts\": 4\n      }\n    },\n    \"cleanup\": {\n      \"status\": \"PASS\",\n      \"result\": {\n        \"removed\": 11\n      }\n    },\n    \"official_shipped_harness\": {\n      \"status\": \"PASS\",\n      \"result\": {\n        \"passed\": 8,\n        \"collected\": 8,\n        \"suite_digest\": \"38b26d267706c7b1889f172aadc38a05bb38e07c8000fff6078d7f89a516b97d\"\n      }\n    }\n  },\n  \"resources\": {\n    \"prefix\": \"coai-b16-0e6e7e8fd9f84eae\",\n    \"service_id\": \"c42e0e91693dd4f84669e3018a91d194b8c17022c56889f22a2bab1b1e7a935d\",\n    \"image_id\": \"sha256:04909fd969bb9fe426d008eb1f16fe24698526427140fadcaed95d92ed50b45e\",\n    \"nano_cpus\": 2000000000,\n    \"memory_bytes\": 3221225472,\n    \"memory_swap_bytes\": 3221225472,\n    \"network_id\": \"e3d826637b3ba0898485883d5e8086b74611dac6dfe72fdaf2f999806cef2308\",\n    \"internal_network\": true,\n    \"published_ports\": false,\n    \"data_volume\": \"coai-b16-0e6e7e8fd9f84eae-data\",\n    \"container_source_sha256\": \"65afa92d5e7e45c41c7f4f95996e79b9b2974202120601948cabf62972467d7a\",\n    \"uid\": 10001,\n    \"health_seconds\": {\n      \"initial\": 5.349131500999988,\n      \"after\": 5.358072928999945,\n      \"populated\": 5.3918443499999285,\n      \"mixed\": 5.388536306999981,\n      \"mixed-restart\": 5.386416024000027\n    },\n    \"client_ids\": {\n      \"before\": \"23a3abee9156854bf2fed0d297eec77ba2531d93b919ae8bd68ccb90a58218b1\",\n      \"after\": \"356540c310c91a1432084951c04190f2d50f8fe798e4988b52f83d6200e8cecb\",\n      \"load\": \"9b9edb476a8b695427a81358bec3652dbe0134b58758ecf6dae17ae99f24efc7\",\n      \"populated\": \"01761c2c52d335c205d12b4730bd2dcf5d780691e4bb4eb31daafc355962c821\",\n      \"mixed\": \"556bbe272f238060499b8585e71713e5b9dd4b4ea74e7a1578cd3995d790e98c\",\n      \"mixed-restart\": \"0ba772964ce79936e6c002bb3d562a252c158580375aba241b39dc34de7ab911\"\n    },\n    \"phases\": {\n      \"before\": {\n        \"phase\": \"before\",\n        \"requests\": 111,\n        \"ordinary_max_s\": 0.03217706899999939,\n        \"transfer_max_s\": 0.021998087000042688,\n        \"over_1s\": 0,\n        \"over_10s_transfer\": 0\n      },\n      \"after\": {\n        \"phase\": \"after\",\n        \"requests\": 10,\n        \"ordinary_max_s\": 0.020472961999985273,\n        \"transfer_max_s\": 0.0040876220000427566,\n        \"over_1s\": 0,\n        \"over_10s_transfer\": 0\n      },\n      \"load\": {\n        \"phase\": \"load\",\n        \"requests\": 4086,\n        \"ordinary_max_s\": 0.36169596599995657,\n        \"transfer_max_s\": 5.217602321000072,\n        \"over_1s\": 0,\n        \"over_10s_transfer\": 0\n      },\n      \"populated\": {\n        \"phase\": \"populated\",\n        \"requests\": 52,\n        \"ordinary_max_s\": 0.38177663700002995,\n        \"transfer_max_s\": 0,\n        \"over_1s\": 0,\n        \"over_10s_transfer\": 0\n      },\n      \"mixed\": {\n        \"phase\": \"mixed\",\n        \"requests\": 151,\n        \"ordinary_max_s\": 0.36695337100002234,\n        \"transfer_max_s\": 0,\n        \"over_1s\": 0,\n        \"over_10s_transfer\": 0,\n        \"trials\": [\n          {\n            \"trial\": 1,\n            \"requests\": 50,\n            \"correct\": 50,\n            \"over_1s\": 0,\n            \"max_s\": 0.3025512049999861,\n            \"median_s\": 0.25846827700001995,\n            \"p95_s\": 0.3024420450000207\n          },\n          {\n            \"trial\": 2,\n            \"requests\": 50,\n            \"correct\": 50,\n            \"over_1s\": 0,\n            \"max_s\": 0.05913303500005895,\n            \"median_s\": 0.032870556500029124,\n            \"p95_s\": 0.052303390000020045\n          },\n          {\n            \"trial\": 3,\n            \"requests\": 50,\n            \"correct\": 50,\n            \"over_1s\": 0,\n            \"max_s\": 0.05312530499998047,\n            \"median_s\": 0.032410852000055,\n            \"p95_s\": 0.04803304899996874\n          }\n        ]\n      },\n      \"mixed-restart\": {\n        \"phase\": \"mixed-restart\",\n        \"requests\": 78,\n        \"ordinary_max_s\": 0.38594737899995835,\n        \"transfer_max_s\": 0,\n        \"over_1s\": 0,\n        \"over_10s_transfer\": 0\n      }\n    }\n  },\n  \"limitations\": [\n    \"Post-submission developer verification; not a judged BAND run.\",\n    \"Shipped harness checks only; no hidden tests or independent reviewer sign-off.\",\n    \"Competition branch remains frozen.\"\n  ],\n  \"offline_submission_check\": {\n    \"exit_code\": 1,\n    \"scope\": \"informational; not eligibility proof\"\n  },\n  \"finished_at\": \"2026-12-22T04:40:35.229676+00:00\"\n}\n"
+    },
+    "official/report.json": {
+      "sha256": "e517e8665300fcd7e6a0290a45c5f7cc0705b6df54240a2a867d01ba25f27623",
+      "utf8": "{\n  \"revision\": \"183850e523dfddc9df21fdfd5cb14ca8e9509591\",\n  \"track\": \"exposure\",\n  \"stages\": {\n    \"1\": \"pass\"\n  },\n  \"highest_contiguous\": 1,\n  \"started_at\": \"2026-12-22T04:39:57.578055+00:00\",\n  \"finished_at\": \"2026-12-22T04:40:35.025912+00:00\",\n  \"schema_version\": 2,\n  \"run_id\": \"e98a26655c294e21a5546f9b92d50dcc\",\n  \"mode\": \"isolated\",\n  \"provenance\": \"working-tree\",\n  \"state\": \"completed\",\n  \"pytest_args\": [],\n  \"suite_digest\": \"38b26d267706c7b1889f172aadc38a05bb38e07c8000fff6078d7f89a516b97d\",\n  \"suite_digests\": {\n    \"1\": \"38b26d267706c7b1889f172aadc38a05bb38e07c8000fff6078d7f89a516b97d\"\n  },\n  \"checks\": {\n    \"1\": {\n      \"collected\": 8,\n      \"passed\": 8,\n      \"failed\": 0,\n      \"errors\": 0,\n      \"skipped\": 0,\n      \"deselected\": 0,\n      \"xfailed\": 0,\n      \"leaks\": 0,\n      \"fabrications\": 0,\n      \"economy\": null,\n      \"files\": {\n        \"stage_1/test_sample.py\": {\n          \"passed\": 8,\n          \"total\": 8\n        }\n      }\n    }\n  },\n  \"implementation_stage\": \"1\",\n  \"overshoot\": null,\n  \"claimed_stage\": \"1\",\n  \"share\": 1.0,\n  \"upgrade_sources\": {\n    \"2\": {\n      \"folder\": \"/home/runner/work/COAI-Dark-Factory/COAI-Dark-Factory/stage-1\",\n      \"revision\": \"183850e523dfddc9df21fdfd5cb14ca8e9509591\"\n    }\n  },\n  \"probe\": {\n    \"suite\": \"2\",\n    \"status\": \"fail\",\n    \"checks\": {\n      \"collected\": 12,\n      \"passed\": 0,\n      \"failed\": 1,\n      \"errors\": 0,\n      \"skipped\": 0,\n      \"deselected\": 0,\n      \"xfailed\": 0,\n      \"leaks\": 0,\n      \"fabrications\": 0,\n      \"economy\": null,\n      \"files\": {\n        \"stage_2/test_sample.py\": {\n          \"passed\": 0,\n          \"total\": 12\n        }\n      }\n    }\n  }\n}\n"
+    },
+    "official/stage-1.counts.json": {
+      "sha256": "222fe8341736d3e5e51d2f2ae6d727a1e79614f23dd9976d4315df4d5767ad8b",
+      "utf8": "{\"collected\": 8, \"passed\": 8, \"failed\": 0, \"errors\": 0, \"skipped\": 0, \"deselected\": 0, \"xfailed\": 0, \"leaks\": 0, \"fabrications\": 0, \"economy\": null, \"files\": {\"stage_1/test_sample.py\": {\"passed\": 8, \"total\": 8}}}\n"
+    },
+    "official/stage-2.counts.json": {
+      "sha256": "31036d48401ec4d0e6ca640ccf93c2067f32c1c2abe00eb8aa121361ac2c862e",
+      "utf8": "{\"collected\": 12, \"passed\": 0, \"failed\": 1, \"errors\": 0, \"skipped\": 0, \"deselected\": 0, \"xfailed\": 0, \"leaks\": 0, \"fabrications\": 0, \"economy\": null, \"files\": {\"stage_2/test_sample.py\": {\"passed\": 0, \"total\": 12}}}\n"
+    },
+    "official-offline-check.log": {
+      "sha256": "3a937a86458ae5207871402d12ab164751bca64b28ae0eb3a0ce765581d67455",
+      "utf8": "room.json is missing; open the room in the Band console (Band Desktop: the room's \u22ee menu, Open in Band), choose \u22ee, Download, Download full session, and save the file unchanged as room.json at the repository root\n1 problem(s)\n\nEXIT_CODE=1\n"
+    },
+    "probe-before.log": {
+      "sha256": "59e353e781e67a603b7d6efd5974411f8207488987e61572e34e51d8f5d09398",
+      "utf8": "50 concurrent duplicate requests: PASS; wall 0.0507s\n50 concurrent distinct durable mutations: PASS\nHTTP lifecycle, plan, token rotation and completed refusal prepared: PASS\nPHASE_RESULT {\"phase\": \"before\", \"requests\": 111, \"ordinary_max_s\": 0.03217706899999939, \"transfer_max_s\": 0.021998087000042688, \"over_1s\": 0, \"over_10s_transfer\": 0}\n\nEXIT_CODE=0\n"
+    },
+    "probe-after.log": {
+      "sha256": "99f28ba8d42c07507a7832dd8a60a9ef59f00df7ceb141766bd402eaa7da7a9f",
+      "utf8": "SIGKILL restart exact export, refusal replay, retired tokens, transfer and continuation: PASS\nPHASE_RESULT {\"phase\": \"after\", \"requests\": 10, \"ordinary_max_s\": 0.020472961999985273, \"transfer_max_s\": 0.0040876220000427566, \"over_1s\": 0, \"over_10s_transfer\": 0}\n\nEXIT_CODE=0\n"
+    },
+    "probe-load.log": {
+      "sha256": "a3659aa513d04b8f682365cefb4ed19babe9b3378a3b6f44ed825e327b1bce93",
+      "utf8": "Bounded load: 20 teams / 300 deployments / 100 packages / 3000 releases / 600 advisories / 30 packages per deployment / 180 days / 180000 exposures: PASS\nPHASE_RESULT {\"phase\": \"load\", \"requests\": 4086, \"ordinary_max_s\": 0.36169596599995657, \"transfer_max_s\": 5.217602321000072, \"over_1s\": 0, \"over_10s_transfer\": 0}\n\nEXIT_CODE=0\n"
+    },
+    "probe-populated.log": {
+      "sha256": "9c27045739161ec5ba2a4122f844a895c3fc2471cabb6d5104f087679639bcc7",
+      "utf8": "Populated SIGKILL/restart state and 50-way summary contention: PASS\nPHASE_RESULT {\"phase\": \"populated\", \"requests\": 52, \"ordinary_max_s\": 0.38177663700002995, \"transfer_max_s\": 0, \"over_1s\": 0, \"over_10s_transfer\": 0}\n\nEXIT_CODE=0\n"
+    },
+    "probe-mixed-restart.log": {
+      "sha256": "928fe541d709d05c10d13c724316fa7421ee6a6d6b5ffee2ec6d5f8d9a5652f2",
+      "utf8": "75 mixed scan retries remained durable and idempotent after SIGKILL: PASS\nPHASE_RESULT {\"phase\": \"mixed-restart\", \"requests\": 78, \"ordinary_max_s\": 0.38594737899995835, \"transfer_max_s\": 0, \"over_1s\": 0, \"over_10s_transfer\": 0}\n\nEXIT_CODE=0\n"
+    }
+  },
+  "limitations": [
+    "No judged or hidden suite verification.",
+    "Stage 2 probe failed; Stage 1 is the only claimed stage.",
+    "Offline submission check exit 1: room.json missing. No private room transcript included.",
+    "Release HOLD pending independent review. Main remains frozen."
+  ]
+}
